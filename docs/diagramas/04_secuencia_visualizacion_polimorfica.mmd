@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor Cliente as Cliente (Postman)
+    participant Ctrl as PublicacionController
+    participant Svc as FeedService
+    participant Pub as Publicacion (Runtime)
+    participant Feed as Feed
+    participant Exc as GlobalExceptionHandler
+
+    Cliente->>Ctrl: POST /api/publicaciones/{id}/visualizacion
+    Ctrl->>Svc: registrarVisualizacion(id)
+    Svc->>Svc: buscarActivaParaInteraccion(id)
+    alt Instancia es PublicacionVideo
+        Svc->>Pub: registrarVisualizacion() [visualizaciones++]
+        Svc->>Feed: procesar(publicacion)
+        Feed-->>Svc: ResultadoPublicacion actualizado
+        Ctrl-->>Cliente: 200 OK (PublicacionResponse)
+    else Instancia es PublicacionTexto o PublicacionImagen
+        Svc->>Pub: registrarVisualizacion()
+        Pub-->>Exc: UnsupportedOperationException
+        Exc-->>Cliente: 400 Bad Request (OPERACION_NO_SOPORTADA)
+    end

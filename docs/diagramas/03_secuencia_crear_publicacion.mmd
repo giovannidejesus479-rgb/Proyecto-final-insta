@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor Cliente as Cliente (Postman)
+    participant Ctrl as PublicacionController
+    participant Svc as FeedService
+    participant Repo as Repositorios
+    participant Fac as PublicacionFactory
+    participant Feed as Feed
+    participant Pub as Publicacion (Template)
+
+    Cliente->>Ctrl: POST /api/publicaciones (JSON)
+    Ctrl->>Svc: crearPublicacion(request)
+    Svc->>Repo: generarId() & obtenerPerfil().getUsername()
+    Repo-->>Svc: id, autor
+    Svc->>Fac: crear(id, autor, request)
+    Fac-->>Svc: instancia (Texto | Imagen | Video)
+    Svc->>Repo: guardar(publicacion)
+    Svc->>Feed: procesar(publicacion)
+    Feed->>Pub: publicar()
+    Pub->>Pub: validarDatosGenerales() && validarContenido()
+    Pub->>Pub: calcularRelevancia() y clasificar EstadoPublicacion
+    Pub-->>Feed: ResultadoPublicacion
+    Feed-->>Svc: ResultadoPublicacion
+    Svc-->>Ctrl: PublicacionResponse
+    Ctrl-->>Cliente: 201 Created (JSON)

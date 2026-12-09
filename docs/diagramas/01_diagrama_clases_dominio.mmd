@@ -1,0 +1,110 @@
+classDiagram
+    direction TB
+    class Publicable {
+        <<interface>>
+        +publicar() ResultadoPublicacion
+        +getId() Long
+        +getAutor() String
+    }
+    class Publicacion {
+        <<sealed abstract>>
+        #Long id
+        #String autor
+        #String titulo
+        #LocalDateTime fechaCreacion
+        #int meGusta
+        #int comentarios
+        #int compartidos
+        -boolean archivada
+        -List~Comentario~ listaComentarios
+        +publicar() ResultadoPublicacion
+        #validarContenido()* boolean
+        #calcularRelevancia()* double
+        #getDescripcion()* String
+        -validarDatosGenerales() boolean
+        +darMeGusta() void
+        +quitarMeGusta() void
+        +agregarComentario(Comentario) void
+        +compartir() void
+        +registrarVisualizacion() void
+        +archivar() void
+        +desarchivar() void
+    }
+    class PublicacionTexto {
+        <<final>>
+        -String texto
+        #validarContenido() boolean
+        #calcularRelevancia() double
+        #getDescripcion() String
+    }
+    class PublicacionImagen {
+        <<final>>
+        -String descripcionImagen
+        -FormatoImagen formato
+        #validarContenido() boolean
+        #calcularRelevancia() double
+        #getDescripcion() String
+    }
+    class PublicacionVideo {
+        <<final>>
+        -int duracionSegundos
+        -int visualizaciones
+        +registrarVisualizacion() void
+        #validarContenido() boolean
+        #calcularRelevancia() double
+        #getDescripcion() String
+    }
+    class FormatoImagen {
+        <<enumeration>>
+        JPG
+        PNG
+        WEBP
+    }
+    class EstadoPublicacion {
+        <<enumeration>>
+        RECHAZADA
+        PUBLICADA
+        DESTACADA
+        VIRAL
+    }
+    class Comentario {
+        -Long id
+        -String autor
+        -String texto
+        -LocalDateTime fechaCreacion
+    }
+    class Perfil {
+        -String username
+        -String nombre
+        -String biografia
+        -LocalDateTime fechaCreacion
+        +actualizar(String, String) void
+    }
+    class ResultadoPublicacion {
+        -Long idPublicacion
+        -String autor
+        -String descripcion
+        -double relevancia
+        -EstadoPublicacion estado
+        -LocalDateTime fechaProcesamiento
+    }
+    class Feed {
+        -List~ResultadoPublicacion~ publicaciones
+        +procesar(Publicable) ResultadoPublicacion
+        +procesar(List~Publicable~) List~ResultadoPublicacion~
+        +eliminar(Long) void
+        +obtenerTodas() List~ResultadoPublicacion~
+        +obtenerVirales() List~ResultadoPublicacion~
+        +generarRanking() List~ResultadoPublicacion~
+    }
+
+    Publicable <|.. Publicacion : implements
+    Publicacion <|-- PublicacionTexto : permits
+    Publicacion <|-- PublicacionImagen : permits
+    Publicacion <|-- PublicacionVideo : permits
+    Publicacion "1" *-- "0..*" Comentario : compone
+    Publicacion ..> ResultadoPublicacion : crea
+    PublicacionImagen --> "1" FormatoImagen : usa
+    ResultadoPublicacion --> "1" EstadoPublicacion : clasifica
+    Feed "1" o-- "0..*" ResultadoPublicacion : almacena
+    Feed ..> Publicable : procesa (DIP)
