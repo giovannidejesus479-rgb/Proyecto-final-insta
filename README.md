@@ -63,3 +63,8 @@ En Linux / macOS / Git Bash:
 - **Módulo 1 (Dominio):** `@giovannidejesus479-rgb`
 - **Módulo 2 (Infraestructura, Configuración, Excepciones y DTOs):** `@ludwincadmielsalinasluciano`
 - **Módulo 3 (Servicios, Controladores REST y Pruebas API):** `@ElCharlzzz`
+
+## Documentación técnica
+- [Trabajo Escrito y Documentación Técnica Final](docs/Trabajo_Escrito_Simulador_Red_Social_Instagram_G1.md)
+- [Diagramas UML y Cronograma (`docs/diagramas/`)](docs/diagramas/)
+- [Colección de pruebas Postman (`docs/insta-api.postman_collection.json`)](docs/insta-api.postman_collection.json)
