@@ -83,7 +83,7 @@ public class PublicacionController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Map<String, String>> eliminar(@PathVariable Long id) {
         feedService.eliminar(id);
         return ResponseEntity.ok(Map.of("mensaje", "Publicación " + id + " eliminada correctamente"));
     }
